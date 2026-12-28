@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chart-of-accounts-reconstruction"
+version = "1.0.0"
+description = "Local finance control and analysis toolkit"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+coa-reconstruct = "chart_accounts_reconstruction.reconstruction:main"
+coa-demo = "chart_accounts_reconstruction.generate_demo:main"
+
+[tool.setuptools]
+packages = ["chart_accounts_reconstruction"]
+package-dir = { "chart_accounts_reconstruction" = "." }
+include-package-data = false

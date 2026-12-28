@@ -1,0 +1,34 @@
+name: Chart reconstruction checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v
+      - name: Verify all preset workflows
+        run: |
+          for preset in SAAS GOODS SERVICES; do
+            python generate_demo.py --preset "$preset" --out "run-$preset-data"
+            python reconstruction.py plan --data "run-$preset-data" --out "run-$preset-plan"
+            python reconstruction.py plan --data "run-$preset-data" --decisions "run-$preset-data/decisions.csv" --out "run-$preset-approved"
+            python reconstruction.py simulate --data "run-$preset-data" --decisions "run-$preset-data/decisions.csv" --out "run-$preset-simulated"
+            python reconstruction.py reconcile --data "run-$preset-data" --decisions "run-$preset-data/decisions.csv" --observed "run-$preset-simulated" --out "run-$preset-reconciled"
+          done
+      - name: Build and verify installed wheel
+        run: |
+          python -m pip install setuptools wheel build
+          python -m build --no-isolation
+          python -m venv "$RUNNER_TEMP/release-smoke"
+          "$RUNNER_TEMP/release-smoke/bin/python" -m pip install --no-index --no-deps dist/*.whl
+          "$RUNNER_TEMP/release-smoke/bin/python" scripts/smoke_install.py
