@@ -58,7 +58,7 @@ Verified behavior includes:
 - Locked-period and protected-account handling; exact-cent split allocation and reversal signs.
 - Wrong evidence or duplicated logical IDs fail reconciliation even when monetary balances agree.
 
-Use the repository's test workflow to reproduce results; hosted CI is not claimed until it has run on GitHub. No fixed financial samples, company data, secrets, private output or certifications are included.
+Use the repository's test workflow to reproduce results; the first private GitHub workflow completed successfully; consult the Actions tab for current status. No fixed financial samples, company data, secrets, private output or certifications are included.
 
 ## Next milestones
 

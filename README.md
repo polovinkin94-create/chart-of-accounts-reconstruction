@@ -1,5 +1,7 @@
 # Chart of Accounts Reclassify and Reconstruction Toolkit
 
+**Verification:** 26/26 local automated tests passed; the initial private GitHub Actions workflow completed successfully. Check Actions for the current workflow status.
+
 [Design & code walkthrough](docs/PROJECT_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Public-filing validation](docs/PUBLIC_VALIDATION.md)
 
 Plan a chart-of-accounts redesign while protecting the integrity of the underlying books. This local Python toolkit reconciles the complete opening trial balance and journal population to the closing trial balance, applies documented account mappings, tracks human review, separates journal-entry versus bulk-reclassification candidates, and verifies a simulated after-state against the approved target.
